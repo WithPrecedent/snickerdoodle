@@ -4,9 +4,9 @@
 
 site_name: {{cookiecutter.repo_name}}
 site_description: {{cookiecutter.description}}
-site_url: https://{{cookiecutter.github_user}}.github.io/{{cookiecutter.repo_name}}
-repo_name: {{cookiecutter.github_user}}/{{cookiecutter.repo_name}}
-repo_url: https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.repo_name}}
+site_url: https://{{ cookiecutter.__github_owner }}.github.io/{{ cookiecutter.__github_repo }}
+repo_name: {{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}
+repo_url: https://github.com/{{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}
 watch: [
   mkdocs.yml,
   README.md,

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 <!-- insertion marker -->
 
+## Unreleased
+
+* Fixed the created project's GitHub and GitHub Pages links (in README.md, pyproject.toml, and mkdocs.yml) using `repo_name`, the importable package's name, instead of the repository in `url`, which broke them when the two differ (such as a `logit-encode` repository for a `logit_encode` package) or when `url` names another owner. The links now use the owner and repository from `url`, which defaults to the same links as before
+
 ## 0.5.1
 
 * Made the created project's API documentation list only public objects (the names in each package's `__all__`), each once under the name users import it by, instead of one page per module

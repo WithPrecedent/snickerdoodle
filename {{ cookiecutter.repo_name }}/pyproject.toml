@@ -28,11 +28,11 @@ dependencies = []
 
 
 [project.urls]
-{% if cookiecutter.mkdocs in ("y", "Y", True, "true", "True") %}Documentation = "https://{{cookiecutter.github_user}}.github.io/{{cookiecutter.repo_name}}"
-{% endif %}Repository = "https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.repo_name}}"
-Homepage = "https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.repo_name}}"
-Issues = "https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.repo_name}}/issues"
-{% if cookiecutter.mkdocs in ("y", "Y", True, "true", "True") %}Changelog = "https://{{cookiecutter.github_user}}.github.io/{{cookiecutter.repo_name}}/changelog"{% else %}Changelog = "https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.repo_name}}/blob/main/CHANGELOG.md"{% endif %}
+{% if cookiecutter.mkdocs in ("y", "Y", True, "true", "True") %}Documentation = "https://{{ cookiecutter.__github_owner }}.github.io/{{ cookiecutter.__github_repo }}"
+{% endif %}Repository = "https://github.com/{{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}"
+Homepage = "https://github.com/{{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}"
+Issues = "https://github.com/{{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}/issues"
+{% if cookiecutter.mkdocs in ("y", "Y", True, "true", "True") %}Changelog = "https://{{ cookiecutter.__github_owner }}.github.io/{{ cookiecutter.__github_repo }}/changelog"{% else %}Changelog = "https://github.com/{{ cookiecutter.__github_owner }}/{{ cookiecutter.__github_repo }}/blob/main/CHANGELOG.md"{% endif %}
 
 [dependency-groups]
 dev = [

@@ -8,6 +8,8 @@
   "description": "",
   "version": "0.0.1",
   "url": "{{'https://github.com/' + cookiecutter.github_user + '/' + cookiecutter.repo_name}}",
+  "__github_owner": "{{cookiecutter.url.rstrip('/').split('/')[-2]}}",
+  "__github_repo": "{{cookiecutter.url.rstrip('/').split('/')[-1]}}",
   "development_status": [
     "Development Status :: 1 - Planning",
     "Development Status :: 2 - Pre-Alpha",

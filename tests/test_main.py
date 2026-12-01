@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 import py_compile
+import re
 import shutil
 import subprocess
 import sys
@@ -123,6 +124,69 @@ def test_names(cookies: Cookies) -> None:
     assert 'pip install cookie-jar' in readme
     mkdocs = (path / 'mkdocs.yml').read_text(encoding = 'utf-8')
     assert 'https://pypi.org/project/cookie-jar/' in mkdocs
+
+def github_links(path: pathlib.Path) -> list[str]:
+    """Returns the GitHub and GitHub Pages links in a project's main files.
+
+    Args:
+        path: the baked project's folder.
+
+    Returns:
+        The owner and repository part of every github.com, github.io, and
+        shields.io/codecov GitHub link in README.md, pyproject.toml, and
+        mkdocs.yml.
+
+    """
+    pattern = re.compile(
+        r'(?:github\.com/|shields\.io/github/[a-z/-]+/|codecov\.io/gh/'
+        r'|codecov/c/github/)([\w.-]+/[\w.-]+)'
+        r'|([\w-]+)\.github\.io/([\w.-]+)')
+    links = []
+    for name in ('README.md', 'pyproject.toml', 'mkdocs.yml'):
+        text = (path / name).read_text(encoding = 'utf-8')
+        for match in pattern.finditer(text):
+            if match.group(1):
+                links.append(match.group(1))
+            else:
+                links.append(f'{match.group(2)}/{match.group(3)}')
+    return links
+
+def project_links(path: pathlib.Path) -> set[str]:
+    """Returns the distinct GitHub links that point to the project itself.
+
+    Args:
+        path: the baked project's folder.
+
+    Returns:
+        The owner and repository parts of the links whose repository is the
+        project (named 'cookie...'), leaving out links to other tools.
+
+    """
+    return {
+        link for link in github_links(path)
+        if link.split('/')[-1].lower().startswith('cookie')}
+
+def test_github_links_default_to_repo_name(cookies: Cookies) -> None:
+    """Without a `url`, links point to the GitHub user's `repo_name`."""
+    assert project_links(bake(cookies).project_path) == {
+        'WithPrecedent/cookie_jar'}
+
+def test_github_links_follow_url(cookies: Cookies) -> None:
+    """Links use the owner and repository named in `url`, not `repo_name`."""
+    path = bake(
+        cookies,
+        url = 'https://github.com/SomeOrg/cookie-jar').project_path
+    assert project_links(path) == {'SomeOrg/cookie-jar'}
+    # mkdocs.yml has tags (such as !ENV) that `yaml.safe_load` rejects.
+    mkdocs = (path / 'mkdocs.yml').read_text(encoding = 'utf-8')
+    assert 'repo_url: https://github.com/SomeOrg/cookie-jar\n' in mkdocs
+    assert 'site_url: https://SomeOrg.github.io/cookie-jar\n' in mkdocs
+    assert 'repo_name: SomeOrg/cookie-jar\n' in mkdocs
+    pyproject = tomllib.loads((path / 'pyproject.toml').read_text())
+    assert pyproject['project']['urls']['Repository'] == (
+        'https://github.com/SomeOrg/cookie-jar')
+    assert pyproject['tool']['hatch']['build']['targets']['wheel'][
+        'packages'] == ['src/cookie_jar']
 
 def test_readme_license_link(cookies: Cookies) -> None:
     path = bake(cookies).project_path
