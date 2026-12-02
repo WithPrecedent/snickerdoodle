@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 
 <!-- insertion marker -->
 
-## Unreleased
+## 0.5.2
 
 * Fixed the created project's GitHub and GitHub Pages links (in README.md, pyproject.toml, and mkdocs.yml) using `repo_name`, the importable package's name, instead of the repository in `url`, which broke them when the two differ (such as a `logit-encode` repository for a `logit_encode` package) or when `url` names another owner. The links now use the owner and repository from `url`, which defaults to the same links as before
+* Removed editorconfig from created repo
 
 ## 0.5.1
 

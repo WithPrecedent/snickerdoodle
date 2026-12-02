@@ -95,7 +95,6 @@ def test_default_project(cookies: Cookies) -> None:
     assert (path / 'src' / 'cookie_jar' / '__init__.py').is_file()
     assert (path / 'tests' / 'test_main.py').is_file()
     for name in [
-            '.editorconfig',
             '.github/dependabot.yml',
             '.github/workflows/ci.yml',
             '.github/workflows/publish.yml',
